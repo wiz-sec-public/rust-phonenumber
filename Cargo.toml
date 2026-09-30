@@ -25,6 +25,7 @@ serde = "1.0"
 serde_derive = "1.0"
 strum = { version = ">=0.24, <=0.26", features = ["derive"] }
 thiserror = "2.0"
+zstd = { version = "0.13", default-features = false }
 
 [build-dependencies]
 bincode = "1.3"
@@ -33,6 +34,7 @@ regex = "1.7"
 serde = "1.0"
 serde_derive = "1.0"
 thiserror = "2.0"
+zstd = { version = "0.13", default-features = false }
 
 [dev-dependencies]
 anyhow = "1"

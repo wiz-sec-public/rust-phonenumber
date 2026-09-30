@@ -8,6 +8,10 @@
 Rust version of [libphonenumber](https://github.com/googlei18n/libphonenumber).
 We currently require 1.76.0 as minimum supported Rust version (MSRV).
 
+The bundled phone number metadata is compressed with zstd at build time to reduce
+binary size. It is decompressed once, when the default database is first used.
+Building the crate requires a C compiler for the bundled zstd library.
+
 ## Usage
 
 Add this to your `Cargo.toml`:

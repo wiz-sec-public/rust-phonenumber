@@ -27,14 +27,17 @@ use std::io::{BufReader, Cursor};
 use std::path::Path;
 use std::sync::{Arc, Mutex};
 
-const DATABASE: &[u8] = include_bytes!(concat!(env!("OUT_DIR"), "/database.bin"));
+const DATABASE: &[u8] = include_bytes!(concat!(env!("OUT_DIR"), "/database.bin.zst"));
 
 /// The Google provided metadata database, used as default.
+///
+/// Embedded with zstd compression and decompressed once on first use.
 pub static DEFAULT: Lazy<Database> = Lazy::new(|| {
+    let database = zstd::stream::decode_all(DATABASE).expect("failed to decompress database");
     Database::from(
         bincode::options()
             .with_varint_encoding()
-            .deserialize(DATABASE)
+            .deserialize(&database)
             .unwrap(),
     )
     .unwrap()
